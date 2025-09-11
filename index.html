@@ -62,7 +62,7 @@
 <div class="wrap" id="app" aria-live="off">
   <header>
     <h1>Divide Decimals ÷ Single-Digit</h1>
-    <p class="sub">Free-input practice. Dividend has one decimal place (e.g., <strong>23.4 ÷ 6</strong> or <strong>23,4 ÷ 6</strong>). Answers are guaranteed to be clean, terminating decimals. Timer Off by default. Larger fonts enabled.</p>
+    <p class="sub">Free-input practice. Dividend has one decimal place (e.g., <strong>23.4 ÷ 6</strong> or <strong>23,4 ÷ 6</strong>). Answers are guaranteed to have <strong>exactly one</strong> decimal place. Timer Off by default. Larger fonts enabled.</p>
     <div class="tabs" role="tablist" aria-label="Modes">
       <button class="tab active" id="tab-game" role="tab" aria-selected="true" aria-controls="panel-game">Game mode</button>
       <button class="tab" id="tab-worksheet" role="tab" aria-selected="false" aria-controls="panel-worksheet">Worksheet mode</button>
@@ -243,15 +243,9 @@ function beepCorrect(){ beep(940,120,"square"); }
 function beepWrong(){ beep(220,180,"sawtooth"); }
 function bonusChime(){ beep(660,90,"sine"); setTimeout(()=>beep(880,120,"sine"),100); }
 
-/* ========= Exact division with terminating guarantee =========
+/* ========= Exact division with terminating guarantee & exact string =========
    Dividend a = N/10 (N integer), divisor d in 2..9.
-   We ensure denominator after simplification has only 2s and 5s.
-   For correctness & no FP error:
-   1) g = gcd(N, d); N' = N/g; d' = d/g
-   2) D = 10 * d'
-   3) Let t=countFactor(D,2), f=countFactor(D,5); k=max(t,f)
-      Multiply numerator by 2^(k-t) * 5^(k-f) to make denominator 10^k
-   4) result = numerator / 10^k -> exact decimal string
+   We compute exact result string with no FP error.
 */
 function divideExactString(dividend, divisor){
   const parts = dividend.toString().split(".");
@@ -274,31 +268,30 @@ function divideExactString(dividend, divisor){
   return toDecimalStringFromInt(numer, k);
 }
 
-/* ========= Generator (guarantee termination) ========= */
-function genDividend(){ // exactly 1 dp in [10.0, 99.9]
-  const whole = randInt(10,99);
-  const tenth = randInt(1,9);
-  return parseFloat(whole + "." + tenth);
-}
+/* ========= Generator (constructive, guarantees 1-decimal answer) =========
+   We choose divisor d, then choose K so that:
+   - N = d*K is in [101..999] so a = N/10 has exactly one decimal digit and 10.0–99.9
+   - K % 10 != 0 so answer K/10 has exactly one decimal digit (not an integer)
+   - N % 10 != 0 so a's tenth digit is 1..9
+*/
 function genDivisor(){ return randInt(2,9); }
-function isTerminatingAfter(dividend, divisor){
-  const parts = dividend.toString().split(".");
-  const whole = parseInt(parts[0],10);
-  const tenth = parseInt(parts[1],10);
-  const N = whole*10 + tenth;
-  const g = gcd(N, divisor);
-  let D = 10 * (divisor / g);
-  // strip all 2s and 5s
-  while (D % 2 === 0) D/=2;
-  while (D % 5 === 0) D/=5;
-  return D === 1;
-}
 function genProblem(){
-  let a, b;
-  do{
-    a = genDividend();
-    b = genDivisor();
-  } while(!isTerminatingAfter(a,b));
+  const d = genDivisor();
+  const minK = Math.ceil(101 / d);
+  const maxK = Math.floor(999 / d);
+  const candidates = [];
+  for (let K = minK; K <= maxK; K++){
+    if (K % 10 === 0) continue;          // answer would be integer
+    const N = d * K;
+    if (N % 10 === 0) continue;          // dividend would be x.0 (we need one decimal digit)
+    candidates.push(N);
+  }
+  // We always expect candidates; pick one
+  const N = candidates[randInt(0, candidates.length - 1)];
+  const whole = Math.floor(N/10);
+  const tenth = N % 10;
+  const a = parseFloat(`${whole}.${tenth}`);
+  const b = d;
   return {a,b};
 }
 
@@ -352,7 +345,7 @@ function buildSteps(a,b,ans){
   const lines = [
     `Write the dividend as a fraction: ${displayNumber(a)} = ${N}/10`,
     `Set up the division: (${N}/10) ÷ ${b} = ${N}/(10 × ${b})`,
-    g>1 ? `Cancel common factor with ${b}: gcd(${N}, ${b}) = ${g} ⇒ ${N}/${b} → ${Np}/${dp}` :
+    g>1 ? `Cancel common factor with ${b}: gcd(${N}, ${b}) = ${g} ⇒ ${Np}/${dp}` :
            `No common factors to cancel with ${b}.`,
     `Denominator now: 10 × ${dp} = ${D}.`,
     `Since ${D} has only 2s and 5s as prime factors, the decimal will terminate.`,
@@ -526,18 +519,18 @@ init();
   function assert(name,cond){ return `${cond?"✅":"❌"} ${name}`; }
 
   // 1. Dividend range & 1dp
-  let ok1=true, ok1b=true; for(let i=0;i<200;i++){ const a=genDividend(); if(!(a>=10 && a<100)) ok1=false; const dp=a.toString().split(".")[1]?.length||0; if (dp!==1) ok1b=false; }
+  let ok1=true, ok1b=true; for(let i=0;i<200;i++){ const {a}=genProblem(); if(!(a>=10 && a<100)) ok1=false; const dp=a.toString().split(".")[1]?.length||0; if (dp!==1) ok1b=false; }
 
   // 2. Divisor range
-  let ok2=true; for(let i=0;i<100;i++){ const b=genDivisor(); if (b<2||b>9) ok2=false; }
+  let ok2=true; for(let i=0;i<200;i++){ const {b}=genProblem(); if (b<2||b>9) ok2=false; }
 
-  // 3. Terminating guarantee
-  let ok3=true; for(let i=0;i<200;i++){ const {a,b}=genProblem(); if (!isTerminatingAfter(a,b)) {ok3=false; break;} }
+  // 3. Answer exactly one decimal & terminating
+  let ok3=true; for(let i=0;i<200;i++){ const {a,b}=genProblem(); const ans=divideExactString(a,b); if (!(ans.includes(".") && ans.split(".")[1].length===1)) {ok3=false; break;} }
 
-  // 4. Exact division known cases
+  // 4. Exact division known cases (manual)
   const t41 = divideExactString(23.4,6)==="3.9";
   const t42 = divideExactString(84.2,2)==="42.1";
-  const t43 = divideExactString(12.6,9)==="1.4"; // 126/10 ÷ 9 = 126/(90) = 14/10 = 1.4
+  const t43 = divideExactString(12.6,9)==="1.4";
 
   // 5. Canonical formatting (thousands)
   const f2 = formatCanonical(1234567);
@@ -565,7 +558,7 @@ init();
     assert("Dividend range 10.0–99.9", ok1),
     assert("Exactly 1 decimal place", ok1b),
     assert("Divisor range 2–9", ok2),
-    assert("Terminating guarantee holds", ok3),
+    assert("Answer has exactly one decimal", ok3),
     assert("Exact division 23.4/6 = 3.9", t41),
     assert("Exact division 84.2/2 = 42.1", t42),
     assert("Exact division 12.6/9 = 1.4", t43),
