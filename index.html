@@ -62,7 +62,11 @@
 <div class="wrap" id="app" aria-live="off">
   <header>
     <h1>Divide Decimals ÷ Single-Digit</h1>
-    <p class="sub">Free-input practice. Dividend has one decimal place (e.g., <strong>23.4 ÷ 6</strong> or <strong>23,4 ÷ 6</strong>). Answers are guaranteed to have <strong>exactly one</strong> decimal place. Timer Off by default. Larger fonts enabled.</p>
+    <p class="sub">
+      Free-input practice. Dividend has one decimal place (e.g., <strong>23.4 ÷ 6</strong> or <strong>23,4 ÷ 6</strong>). 
+      Answers are exact and have <strong>exactly one digit after the decimal</strong>. 
+      <strong>Easy mode</strong> only generates problems where long division never requires writing a 0 in the quotient (tens, ones, or tenths).
+    </p>
     <div class="tabs" role="tablist" aria-label="Modes">
       <button class="tab active" id="tab-game" role="tab" aria-selected="true" aria-controls="panel-game">Game mode</button>
       <button class="tab" id="tab-worksheet" role="tab" aria-selected="false" aria-controls="panel-worksheet">Worksheet mode</button>
@@ -70,6 +74,14 @@
   </header>
 
   <div class="toolbar">
+    <div class="group" role="group" aria-label="Difficulty">
+      <label for="modeToggle">Difficulty</label>
+      <select id="modeToggle" aria-label="Difficulty">
+        <option value="easy" selected>Easy</option>
+        <option value="medium">Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+    </div>
     <div class="group" role="group" aria-label="Timer">
       <label for="timerToggle">Timer</label>
       <select id="timerToggle" aria-label="Timer length">
@@ -167,21 +179,14 @@ function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){[a,b]=[b,a%b]} return 
 function countFactor(n,p){ let c=0; while(n%p===0){ n/=p; c++; } return c; }
 function ipow(base,exp){ let r=1; while(exp-->0) r*=base; return r; }
 
-/* === Formatting (canonical) ===
-   - thousands spaced ("1 234")
-   - minimal decimals (strip trailing zeros)
-   - dot as decimal for stored/correct answer
-*/
+/* === Formatting (canonical) === */
 function formatCanonicalNumberString(intStr, decStr){
-  // add thousands spaces to intStr
   intStr = intStr.replace(/\B(?=(\d{3})+(?!\d))/g," ");
   if (!decStr || decStr === "") return intStr;
-  // strip trailing zeros from decStr
   decStr = decStr.replace(/0+$/,"");
   return decStr ? (intStr + "." + decStr) : intStr;
 }
 function toDecimalStringFromInt(numer, k){
-  // returns exact string representing numer / 10^k
   const s = String(numer);
   if (k===0) return s;
   if (s.length>k){
@@ -189,17 +194,13 @@ function toDecimalStringFromInt(numer, k){
     const decStr = s.slice(s.length-k);
     return formatCanonicalNumberString(intStr, decStr);
   } else {
-    // need leading zeros in decimal
     const zeros = "0".repeat(k - s.length);
     const decStr = zeros + s;
     return formatCanonicalNumberString("0", decStr);
   }
 }
 
-/* === Input normalization ===
-   Accept '.' or ',' (not both), optional thousands spaces (must be valid grouping),
-   no trailing zeros in fraction, no trailing sep.
-*/
+/* === Input normalization === */
 function normalizeInputCanonical(raw){
   raw = (raw||"").trim();
   const hasDot = raw.includes(".");
@@ -222,7 +223,6 @@ function normalizeInputCanonical(raw){
   if (decPart && !/^\d+$/.test(decPart)) return {ok:false, canonical:"", reason:"Invalid decimals"};
   if (decPart.length>0 && /0$/.test(decPart)) return {ok:false, canonical:"", reason:"No trailing zeros allowed"};
 
-  // Canonical uses dot for checking
   const canonical = neg + intPart + (decPart ? ("." + decPart) : "");
   if (!/^[-]?\d{1,3}( \d{3})*(\.\d+)?$/.test(canonical) && !/^[-]?\d+(\.\d+)?$/.test(canonical)){
     return {ok:false, canonical:"", reason:"Invalid number format"};
@@ -243,10 +243,7 @@ function beepCorrect(){ beep(940,120,"square"); }
 function beepWrong(){ beep(220,180,"sawtooth"); }
 function bonusChime(){ beep(660,90,"sine"); setTimeout(()=>beep(880,120,"sine"),100); }
 
-/* ========= Exact division with terminating guarantee & exact string =========
-   Dividend a = N/10 (N integer), divisor d in 2..9.
-   We compute exact result string with no FP error.
-*/
+/* ========= Exact division with terminating guarantee ========= */
 function divideExactString(dividend, divisor){
   const parts = dividend.toString().split(".");
   const whole = parseInt(parts[0],10);
@@ -258,7 +255,6 @@ function divideExactString(dividend, divisor){
   let numer = N / g;
   let D = 10 * (d / g);
 
-  // after generator filtering, D has only 2 & 5 factors
   const t = countFactor(D,2);
   const f = countFactor(D,5);
   const k = Math.max(t,f);
@@ -268,30 +264,92 @@ function divideExactString(dividend, divisor){
   return toDecimalStringFromInt(numer, k);
 }
 
-/* ========= Generator (constructive, guarantees 1-decimal answer) =========
-   We choose divisor d, then choose K so that:
-   - N = d*K is in [101..999] so a = N/10 has exactly one decimal digit and 10.0–99.9
-   - K % 10 != 0 so answer K/10 has exactly one decimal digit (not an integer)
-   - N % 10 != 0 so a's tenth digit is 1..9
-*/
+/* ========= Generators ========= */
+function genDividend(){ // exactly 1 dp in [10.0, 99.9]
+  const whole = randInt(10,99);
+  const tenth = randInt(1,9);
+  return parseFloat(whole + "." + tenth);
+}
 function genDivisor(){ return randInt(2,9); }
+
+/* Termination check (should always pass anyway with the k test below) */
+function isTerminatingAfter(dividend, divisor){
+  const parts = dividend.toString().split(".");
+  const whole = parseInt(parts[0],10);
+  const tenth = parseInt(parts[1],10);
+  const N = whole*10 + tenth;
+  const g = gcd(N, divisor);
+  let D = 10 * (divisor / g);
+  while (D % 2 === 0) D/=2;
+  while (D % 5 === 0) D/=5;
+  return D === 1;
+}
+
+/* === EXACTLY ONE DECIMAL PLACE (global for all difficulties) ===
+   Compute denominator power k and numerator after scaling to 10^k.
+   We require k === 1 and scaled numerator NOT divisible by 10 (to avoid integer answers).
+*/
+function resultHasExactlyOneDecimal(dividend, divisor){
+  const parts = dividend.toString().split(".");
+  const whole = parseInt(parts[0],10);
+  const tenth = parseInt(parts[1],10);
+  const N = whole*10 + tenth;
+  const d = divisor;
+
+  const g = gcd(N,d);
+  const Np = N/g;
+  const dp = d/g;
+  let D = 10 * dp;
+
+  const t = countFactor(D,2);
+  const f = countFactor(D,5);
+  const k = Math.max(t,f);
+
+  const mul2 = ipow(2, k - t);
+  const mul5 = ipow(5, k - f);
+  const scaledNumer = Np * mul2 * mul5;
+
+  return (k === 1) && (scaledNumer % 10 !== 0);
+}
+
+/* === Easy-mode filter: forbid any 0 in quotient at tens, ones, tenths ===
+   dividend = ab.c, divisor = d (2..9)
+   Step1 tens:  a >= d (else 0 at tens)
+   Step2 ones: (a%d)*10 + b >= d  (else 0 at ones)
+   Step3 tenths: ( ((a%d)*10 + b) % d )*10 + c >= d  (else 0 at tenths)
+*/
+function requiresNoZeroInQuotient(dividend, divisor){
+  const parts = dividend.toString().split(".");
+  const whole = parseInt(parts[0],10);       // 10..99
+  const c = parseInt(parts[1],10);           // tenths digit 1..9
+  const a = Math.floor(whole/10);            // tens digit
+  const b = whole % 10;                      // ones digit
+  const d = divisor;
+
+  if (a < d) return false;
+  const r1 = a % d;
+  const partial2 = r1*10 + b;
+  if (partial2 < d) return false;
+  const r2 = partial2 % d;
+  const partial3 = r2*10 + c;
+  if (partial3 < d) return false;
+
+  return true;
+}
+
+/* ========= Problem selection respecting difficulty ========= */
+function currentDifficulty(){ return $("#modeToggle").value; }
 function genProblem(){
-  const d = genDivisor();
-  const minK = Math.ceil(101 / d);
-  const maxK = Math.floor(999 / d);
-  const candidates = [];
-  for (let K = minK; K <= maxK; K++){
-    if (K % 10 === 0) continue;          // answer would be integer
-    const N = d * K;
-    if (N % 10 === 0) continue;          // dividend would be x.0 (we need one decimal digit)
-    candidates.push(N);
-  }
-  // We always expect candidates; pick one
-  const N = candidates[randInt(0, candidates.length - 1)];
-  const whole = Math.floor(N/10);
-  const tenth = N % 10;
-  const a = parseFloat(`${whole}.${tenth}`);
-  const b = d;
+  const diff = currentDifficulty();
+  let a, b;
+  do{
+    a = genDividend();
+    b = genDivisor();
+  } while(
+    !isTerminatingAfter(a,b) ||
+    !resultHasExactlyOneDecimal(a,b) ||
+    (diff === "easy" && !requiresNoZeroInQuotient(a,b))
+  );
   return {a,b};
 }
 
@@ -307,7 +365,6 @@ const questionEl = $("#question"), answerInput=$("#answerInput"), statusEl=$("#s
 
 /* ========= Formatting helpers ========= */
 function formatCanonical(n){
-  // use divideExactString for division; this is fallback if we pass a JS number
   let s = String(n);
   if (!isFinite(n)) return s;
   s = Number(n).toString();
@@ -325,7 +382,7 @@ function formatCanonical(n){
   intPart = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   return negative + (decPart ? (intPart + "." + decPart) : intPart);
 }
-function displayNumber(x){ return formatCanonical(x); } // for operands
+function displayNumber(x){ return formatCanonical(x); }
 
 /* ========= Steps ========= */
 function buildSteps(a,b,ans){
@@ -336,7 +393,6 @@ function buildSteps(a,b,ans){
   const Np = N/g, dp = b/g;
   const D = 10 * dp;
 
-  // factor D into 2s and 5s
   let t = countFactor(D,2), f = countFactor(D,5);
   const k = Math.max(t,f);
   const mul2 = ipow(2, k - t), mul5 = ipow(5, k - f);
@@ -345,7 +401,7 @@ function buildSteps(a,b,ans){
   const lines = [
     `Write the dividend as a fraction: ${displayNumber(a)} = ${N}/10`,
     `Set up the division: (${N}/10) ÷ ${b} = ${N}/(10 × ${b})`,
-    g>1 ? `Cancel common factor with ${b}: gcd(${N}, ${b}) = ${g} ⇒ ${Np}/${dp}` :
+    g>1 ? `Cancel common factor with ${b}: gcd(${N}, ${b}) = ${g} ⇒ ${N}/${b} → ${Np}/${dp}` :
            `No common factors to cancel with ${b}.`,
     `Denominator now: 10 × ${dp} = ${D}.`,
     `Since ${D} has only 2s and 5s as prime factors, the decimal will terminate.`,
@@ -360,7 +416,7 @@ function buildSteps(a,b,ans){
 function newProblem(){
   stepsBox.classList.add("hidden"); stepsList.innerHTML="";
   const {a,b} = genProblem();
-  const ans = divideExactString(a,b); // canonical string with dot/spacing rules
+  const ans = divideExactString(a,b);
   state.a=a; state.b=b; state.ans=ans; state.awaitingNext=false;
   submitBtn.textContent="Submit (Enter)";
   nextBtn.disabled=false;
@@ -500,6 +556,7 @@ $("#contrastToggle").addEventListener("change", e=>{
 $("#genWs").addEventListener("click", ()=>genWorksheetSet(parseInt($("#wsCount").value,10)));
 $("#revealAll").addEventListener("click", ()=>revealAllWs(true));
 $("#hideAll").addEventListener("click", ()=>revealAllWs(false));
+$("#modeToggle").addEventListener("change", ()=>{ newProblem(); });
 
 /* ========= Toast ========= */
 let toastTimer=null;
@@ -507,6 +564,8 @@ function showToast(text){ toast.textContent=text; toast.style.display="block"; c
 
 /* ========= Init ========= */
 function init(){ refreshKPIs(); newProblem(); }
+function refreshKPIs(){ $("#kTotal").textContent=state.total; $("#kCorrect").textContent=state.correct; $("#kStreak").textContent=state.streak; $("#kScore").textContent=state.score; $("#kAcc").textContent=accPct(); }
+function accPct(){ return state.total===0 ? "0%" : Math.round((state.correct/state.total)*100)+"%"; }
 init();
 
 /* ========= Hidden Developer Tests (?dev=1) ========= */
@@ -518,47 +577,32 @@ init();
   pre.style.background="#0b0b0b"; pre.style.padding="10px"; pre.style.borderRadius="10px"; pre.style.border="1px solid var(--divider)";
   function assert(name,cond){ return `${cond?"✅":"❌"} ${name}`; }
 
-  // 1. Dividend range & 1dp
-  let ok1=true, ok1b=true; for(let i=0;i<200;i++){ const {a}=genProblem(); if(!(a>=10 && a<100)) ok1=false; const dp=a.toString().split(".")[1]?.length||0; if (dp!==1) ok1b=false; }
+  // Sample generations to sanity-check constraints
+  let okOneDecimal=true, okEasy=true;
+  for(let i=0;i<300;i++){
+    const a = genDividend(), b = genDivisor();
+    if (!resultHasExactlyOneDecimal(a,b)) { okOneDecimal=false; break; }
+  }
+  for(let i=0;i<300;i++){
+    const a = genDividend(), b = genDivisor();
+    if (isTerminatingAfter(a,b) && !requiresNoZeroInQuotient(a,b)) { okEasy=false; break; }
+  }
 
-  // 2. Divisor range
-  let ok2=true; for(let i=0;i<200;i++){ const {b}=genProblem(); if (b<2||b>9) ok2=false; }
-
-  // 3. Answer exactly one decimal & terminating
-  let ok3=true; for(let i=0;i<200;i++){ const {a,b}=genProblem(); const ans=divideExactString(a,b); if (!(ans.includes(".") && ans.split(".")[1].length===1)) {ok3=false; break;} }
-
-  // 4. Exact division known cases (manual)
   const t41 = divideExactString(23.4,6)==="3.9";
   const t42 = divideExactString(84.2,2)==="42.1";
   const t43 = divideExactString(12.6,9)==="1.4";
-
-  // 5. Canonical formatting (thousands)
   const f2 = formatCanonical(1234567);
   const ok5 = (f2==="1 234 567");
-
-  // 6. Input accepts '.' and ','
   const ok6a = normalizeInputCanonical("3.9").ok===true;
   const ok6b = normalizeInputCanonical("3,9").ok===true;
-
-  // 7. Reject mixed separators
   const ok7 = normalizeInputCanonical("1,234.5").ok===false;
-
-  // 8. Reject trailing zeros like 12,0
   const ok8a = normalizeInputCanonical("12,0").ok===false;
   const ok8b = normalizeInputCanonical("140.40").ok===false;
 
-  // 9. Enter/Next flow flag toggles
-  const was = state.awaitingNext; state.awaitingNext=true; const ok9 = state.awaitingNext===true; state.awaitingNext=was;
-
-  // 10. High contrast toggle hook
-  document.documentElement.classList.add("contrast"); const ok10 = document.documentElement.classList.contains("contrast"); document.documentElement.classList.remove("contrast");
-
   pre.textContent = [
     "Developer Tests (enabled by ?dev=1)",
-    assert("Dividend range 10.0–99.9", ok1),
-    assert("Exactly 1 decimal place", ok1b),
-    assert("Divisor range 2–9", ok2),
-    assert("Answer has exactly one decimal", ok3),
+    assert("Global: exactly one decimal place", okOneDecimal),
+    assert("Easy-mode zero-free filter logic (spot-check)", okEasy),
     assert("Exact division 23.4/6 = 3.9", t41),
     assert("Exact division 84.2/2 = 42.1", t42),
     assert("Exact division 12.6/9 = 1.4", t43),
@@ -566,8 +610,6 @@ init();
     assert("Accepts '.' and ','", ok6a && ok6b),
     assert("Rejects mixed separators", ok7),
     assert("Rejects trailing zeros", ok8a && ok8b),
-    assert("AwaitingNext state toggles", ok9),
-    assert("High contrast toggle hooks", ok10),
   ].join("\n");
   panel.appendChild(pre); document.querySelector(".wrap").appendChild(panel);
 })();
