@@ -1,617 +1,292 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Divide Decimals ÷ Single-Digit — Mr. McLean Math</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Divide Decimals ÷ Single-Digit – Mr. McLean Math</title>
 <style>
-  :root{
-    --bg:#111; --card:#1b1b1b; --ink:#fafafa; --muted:#b9b9b9; --accent:#4cc9f0;
-    --good:#2bdc6e; --bad:#ff5a5a; --yellow:#ffd166; --divider:#2a2a2a;
-    --shadow:0 8px 24px rgba(0,0,0,.35); --radius:18px; --radius-lg:24px; --focus:#89cff0;
-  }
-  html,body{height:100%}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Ubuntu,Arial,sans-serif;line-height:1.35;font-size:18px}
-  .wrap{max-width:1100px;margin:32px auto 96px;padding:0 16px}
-  header h1{font-size:34px;margin:0 0 6px;letter-spacing:.2px}
-  header p.sub{margin:2px 0 16px;color:var(--muted);font-size:16px}
-  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 18px}
-  .toolbar .group{background:var(--card);border:1px solid var(--divider);border-radius:var(--radius);padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow)}
-  .toolbar label{color:var(--muted);font-size:14px}
-  select,input[type="text"]{background:#0e0e0e;color:var(--ink);border:1px solid var(--divider);border-radius:12px;padding:10px 12px;font-size:18px;outline:none}
-  select:focus,input:focus,button:focus{box-shadow:0 0 0 3px var(--focus)}
-  button{background:#222;color:var(--ink);border:1px solid var(--divider);border-radius:16px;padding:10px 16px;font-size:18px;cursor:pointer;transition:.15s transform ease,.15s background ease,.15s border ease}
-  button:hover{transform:translateY(-1px);background:#262626}
-  .primary{background:linear-gradient(180deg,#2b2b2b,#1f1f1f);border-color:#2f2f2f}
-  .good{border-color:#1f693c;background:#143826}
-  .bad{border-color:#7a2626;background:#3b1a1a}
-  .accent{border-color:#254b57;background:#0f2830}
-  .cards{display:grid;grid-template-columns:1fr;gap:14px}
-  @media(min-width:800px){.cards{grid-template-columns:1fr 1fr}}
-  .card{background:var(--card);border:1px solid var(--divider);border-radius:var(--radius-lg);padding:16px;box-shadow:var(--shadow)}
-  .flex{display:flex;gap:10px;align-items:center}
-  .grow{flex:1}
-  .status{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--divider);background:#141414;display:flex;align-items:center;gap:10px}
-  .status .dot{width:12px;height:12px;border-radius:50%}
-  .status.ok .dot{background:var(--good)} .status.no .dot{background:var(--bad)}
-  .grid2{display:grid;gap:12px;grid-template-columns:1fr}
-  @media(min-width:760px){.grid2{grid-template-columns:1.25fr .75fr}}
-  .panel{background:var(--card);border:1px solid var(--divider);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
-  .kpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:8px}
-  .kpi .box{background:#141414;border:1px solid var(--divider);border-radius:14px;padding:10px 12px;text-align:center}
-  .kpi .lbl{color:var(--muted);font-size:12px}
-  .kpi .val{font-size:20px;font-weight:700}
-  .steps{margin-top:12px;padding:12px;border-radius:12px;background:#0e0e0e;border:1px dashed #2a2a2a}
-  .steps h4{margin:0 0 8px} .steps ol{margin:0 0 0 18px}
-  .toast{position:fixed;top:16px;right:16px;background:#122e1f;color:#caffde;border:1px solid #1b5e3a;border-radius:12px;padding:10px 12px;box-shadow:var(--shadow);display:none;z-index:999}
-  .tabs{display:flex;gap:8px;margin:16px 0 8px}
-  .tab{padding:10px 14px;border-radius:12px;border:1px solid var(--divider);background:#171717;cursor:pointer}
-  .tab.active{background:#232323;border-color:#2e2e2e;font-weight:700}
-  .hidden{display:none !important}
-  .instr{padding:12px;border:1px dashed var(--divider);border-radius:12px;background:#131313;margin-bottom:12px}
-  details summary{cursor:pointer}
-  details .wronglist{padding:10px 4px 0}
-  footer{position:fixed;bottom:0;left:0;right:0;padding:10px 14px;border-top:1px solid var(--divider);background:rgba(0,0,0,.55);backdrop-filter:blur(6px);font-size:14px;text-align:center}
-  .wq{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--divider);border-radius:14px;padding:12px;background:#121212}
-  .wq .n{font-weight:800;color:var(--yellow)} .wq .q{font-weight:600} .wq .a{color:var(--good);font-weight:700}
-  .btn-sm{padding:6px 10px;font-size:14px;border-radius:10px}
-  .contrast body,.contrast{--bg:#000;--card:#000;--ink:#fff;--muted:#cfcfcf;--divider:#444;--shadow:none}
+:root{
+  --bg:#111;--card:#1b1b1b;--ink:#fafafa;--muted:#b9b9b9;--accent:#4cc9f0;
+  --good:#2bdc6e;--bad:#ff5a5a;--divider:#2a2a2a;--shadow:0 8px 24px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:20px 14px 30px}
+header{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}
+h1{margin:0;font-size:clamp(25px,3vw,34px)}
+.sub{margin-top:5px;color:var(--muted);font-size:14px}
+.tabs,.levels,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;background:#222;color:var(--ink);border:1px solid var(--divider);border-radius:12px;padding:10px 13px;font-weight:800;cursor:pointer}
+button.active,button.primary{background:#0f2830;border-color:#254b57}
+button:disabled{opacity:.5;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--divider);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.label{font-size:12px;color:var(--muted);font-weight:800;margin-bottom:6px}
+.question{font-size:clamp(32px,5vw,44px);font-weight:850;text-align:center;margin:22px 0 8px}
+.prompt{text-align:center;color:var(--muted);font-size:14px;margin-bottom:14px}
+.answer-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;align-items:center}
+input{font:inherit;font-size:20px;background:#0e0e0e;color:var(--ink);border:1px solid var(--divider);border-radius:11px;padding:11px 13px;width:min(320px,100%);text-align:center}
+.status{margin-top:14px;padding:11px 12px;border-radius:12px;border:1px solid var(--divider);background:#141414;text-align:center;min-height:52px}
+.status.ok{border-color:#1f693c;background:#143826}.status.no{border-color:#7a2626;background:#3b1a1a}
+.steps{display:none;margin-top:10px;padding:12px;border:1px dashed var(--divider);border-radius:12px;background:#0e0e0e;line-height:1.55}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.stat{padding:7px 11px;border:1px solid var(--divider);border-radius:999px;font-size:13px;font-weight:800}
+.worksheet{display:none}
+.ws-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+select{font:inherit;background:#0e0e0e;color:var(--ink);border:1px solid var(--divider);border-radius:10px;padding:9px 10px}
+.ws-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wq{border:1px solid var(--divider);border-radius:14px;padding:12px;background:#121212}
+.wq .q{font-weight:800;font-size:18px}
+.wq .a{display:none;color:var(--good);font-weight:800;margin-top:8px;padding-top:8px;border-top:1px dashed var(--divider)}
+.wq .a.show{display:block}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:14px}
+@media(max-width:650px){.ws-grid{grid-template-columns:1fr}.answer-row{align-items:stretch}.answer-row input{width:100%}}
+@media print{
+  body{background:#fff;color:#000}.wrap{max-width:none;padding:0}
+  header,#practiceCard,.no-print,.footer{display:none!important}
+  #worksheetCard{display:block!important;background:#fff;color:#000;border:0;box-shadow:none;padding:0}
+  .ws-grid{grid-template-columns:repeat(2,1fr)}
+  .wq{background:#fff;color:#000;border-color:#000}.wq .a{display:none!important}
+}
 </style>
 </head>
 <body>
-<div class="wrap" id="app" aria-live="off">
-  <header>
+<div class="wrap">
+<header>
+  <div>
     <h1>Divide Decimals ÷ Single-Digit</h1>
-    <p class="sub">
-      Free-input practice. Dividend has one decimal place (e.g., <strong>23.4 ÷ 6</strong> or <strong>23,4 ÷ 6</strong>). 
-      Answers are exact and have <strong>exactly one digit after the decimal</strong>. 
-      <strong>Easy mode</strong> only generates problems where long division never requires writing a 0 in the quotient (tens, ones, or tenths).
-    </p>
-    <div class="tabs" role="tablist" aria-label="Modes">
-      <button class="tab active" id="tab-game" role="tab" aria-selected="true" aria-controls="panel-game">Game mode</button>
-      <button class="tab" id="tab-worksheet" role="tab" aria-selected="false" aria-controls="panel-worksheet">Worksheet mode</button>
-    </div>
-  </header>
+    <div class="sub">Divide a one-decimal-place number by a single digit. Answers are exact.</div>
+  </div>
+  <div class="tabs">
+    <button id="practiceTab" class="active" type="button">Practice</button>
+    <button id="worksheetTab" type="button">Worksheet</button>
+  </div>
+</header>
 
+<section id="practiceCard" class="card">
   <div class="toolbar">
-    <div class="group" role="group" aria-label="Difficulty">
-      <label for="modeToggle">Difficulty</label>
-      <select id="modeToggle" aria-label="Difficulty">
-        <option value="easy" selected>Easy</option>
-        <option value="medium">Medium</option>
-        <option value="hard">Hard</option>
-      </select>
+    <div>
+      <div class="label">Difficulty</div>
+      <div class="levels">
+        <button class="level active" data-diff="easy" type="button">Foundation</button>
+        <button class="level" data-diff="medium" type="button">Core</button>
+        <button class="level" data-diff="hard" type="button">Challenge</button>
+      </div>
     </div>
-    <div class="group" role="group" aria-label="Timer">
-      <label for="timerToggle">Timer</label>
-      <select id="timerToggle" aria-label="Timer length">
-        <option value="off" selected>Off</option><option value="30">30s</option><option value="60">60s</option><option value="90">90s</option><option value="120">120s</option>
-      </select>
-      <span id="timeLeft" aria-live="polite" class="muted"></span>
-    </div>
-    <div class="group" role="group" aria-label="Sound">
-      <label for="soundToggle">Sound</label>
-      <select id="soundToggle" aria-label="Sound">
-        <option value="on" selected>On</option><option value="off">Off</option>
-      </select>
-    </div>
-    <div class="group" role="group" aria-label="Contrast">
-      <label for="contrastToggle">High contrast</label>
-      <select id="contrastToggle" aria-label="High contrast">
-        <option value="off" selected>Off</option><option value="on">On</option>
-      </select>
-    </div>
+    <button id="newBtn" type="button">New Question</button>
   </div>
 
-  <section id="panel-game" class="grid2" role="tabpanel" aria-labelledby="tab-game">
-    <div class="card">
-      <div class="flex" style="justify-content:space-between;align-items:flex-end">
-        <div>
-          <div id="question" aria-live="polite" aria-atomic="true" style="font-size:30px;font-weight:800"></div>
-          <p id="prompt" class="muted" style="margin:6px 0 12px">Type the exact answer using <strong>“.” or “,”</strong> for decimals (no trailing zeros). Thousands use spaces.</p>
-        </div>
-        <div class="flex">
-          <button class="accent btn-sm" id="nextBtn" title="Next problem">Next</button>
-        </div>
-      </div>
+  <div id="question" class="question"></div>
+  <div class="prompt">Enter the exact answer using “.” or “,”. Do not add unnecessary trailing zeros.</div>
 
-      <div class="flex" style="gap:12px;margin-top:4px">
-        <input id="answerInput" type="text" inputmode="decimal" autocomplete="off" aria-label="Your answer" class="grow" placeholder="Answer…"/>
-        <button id="submitBtn" class="primary">Submit (Enter)</button>
-        <button id="clearBtn">Clear (Esc)</button>
-      </div>
+  <div class="answer-row">
+    <input id="answerInput" type="text" inputmode="decimal" autocomplete="off" placeholder="Answer">
+    <button id="submitBtn" class="primary" type="button">Check</button>
+    <button id="nextBtn" type="button" disabled>Next</button>
+    <button id="clearBtn" type="button">Clear</button>
+  </div>
 
-      <div id="status" class="status" aria-live="polite" role="status" style="margin-top:12px">
-        <div class="dot"></div><div class="msg">Let’s go! Solve the problem above.</div>
-      </div>
+  <div id="status" class="status">Solve the problem above.</div>
+  <div id="steps" class="steps"></div>
 
-      <div id="steps" class="steps hidden" aria-live="polite">
-        <h4>Show Steps</h4>
-        <ol id="stepsList"></ol>
-      </div>
+  <div class="stats">
+    <div class="stat">Correct: <span id="correct">0</span></div>
+    <div class="stat">Incorrect: <span id="incorrect">0</span></div>
+  </div>
+</section>
+
+<section id="worksheetCard" class="card worksheet">
+  <div class="ws-top">
+    <div>
+      <div style="font-size:19px;font-weight:900">Worksheet</div>
+      <div id="wsMeta" class="sub">Divide each decimal by the whole number.</div>
     </div>
-
-    <div class="panel">
-      <h3 style="margin:6px 0 8px">Session</h3>
-      <div class="kpi" role="region" aria-label="Session stats">
-        <div class="box"><div class="lbl">Answered</div><div id="kTotal" class="val">0</div></div>
-        <div class="box"><div class="lbl">Correct</div><div id="kCorrect" class="val">0</div></div>
-        <div class="box"><div class="lbl">Accuracy</div><div id="kAcc" class="val">0%</div></div>
-        <div class="box"><div class="lbl">Score</div><div id="kScore" class="val">0</div></div>
-        <div class="box"><div class="lbl">Streak</div><div id="kStreak" class="val">0</div></div>
-      </div>
-      <details style="margin-top:12px">
-        <summary>Incorrect (<span id="wrongCount">0</span>) — click to expand</summary>
-        <div class="wronglist" id="wrongList"></div>
-      </details>
+    <div class="row no-print">
+      <label style="font-size:13px;font-weight:800">Questions
+        <select id="wsCount"><option>5</option><option>10</option><option>15</option></select>
+      </label>
+      <button id="genWs" class="primary" type="button">Generate</button>
+      <button id="revealAll" type="button" disabled>Reveal All</button>
+      <button id="hideAll" type="button" disabled>Hide All</button>
+      <button id="printBtn" type="button" disabled>Print</button>
     </div>
-  </section>
+  </div>
+  <div id="wsList" class="ws-grid"></div>
+</section>
 
-  <section id="panel-worksheet" class="hidden" role="tabpanel" aria-labelledby="tab-worksheet">
-    <div class="card">
-      <div class="instr" role="note">
-        <strong>Instructions:</strong> Divide the decimal by the whole number. Write your answers clearly in the space provided.
-      </div>
-
-      <div class="flex" style="flex-wrap:wrap;gap:10px;margin-bottom:12px">
-        <label>Set size
-          <select id="wsCount"><option value="5" selected>5</option><option value="10">10</option><option value="15">15</option></select>
-        </label>
-        <button id="genWs" class="primary">Generate set</button>
-        <button id="revealAll" class="good">Reveal all</button>
-        <button id="hideAll" class="bad">Hide all</button>
-      </div>
-
-      <div id="wsList" class="cards" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <div class="toast" id="toast">Streak bonus! +5</div>
+<div class="footer">Created by Mr. McLean Math.</div>
 </div>
 
-<footer>Created by Mr. McLean Math</footer>
-
 <script>
-/* ========= Utilities ========= */
-const $ = sel => document.querySelector(sel);
-function randInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
-function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){[a,b]=[b,a%b]} return a||1; }
-function countFactor(n,p){ let c=0; while(n%p===0){ n/=p; c++; } return c; }
-function ipow(base,exp){ let r=1; while(exp-->0) r*=base; return r; }
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const randInt=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1}
+function countFactor(n,p){let c=0;while(n%p===0){n/=p;c++}return c}
+function ipow(base,exp){let r=1;while(exp-->0)r*=base;return r}
 
-/* === Formatting (canonical) === */
-function formatCanonicalNumberString(intStr, decStr){
-  intStr = intStr.replace(/\B(?=(\d{3})+(?!\d))/g," ");
-  if (!decStr || decStr === "") return intStr;
-  decStr = decStr.replace(/0+$/,"");
-  return decStr ? (intStr + "." + decStr) : intStr;
+function formatCanonicalNumberString(intStr,decStr){
+  intStr=intStr.replace(/\B(?=(\d{3})+(?!\d))/g," ");
+  decStr=(decStr||"").replace(/0+$/,"");
+  return decStr?`${intStr}.${decStr}`:intStr;
 }
-function toDecimalStringFromInt(numer, k){
-  const s = String(numer);
-  if (k===0) return s;
-  if (s.length>k){
-    const intStr = s.slice(0, s.length-k);
-    const decStr = s.slice(s.length-k);
-    return formatCanonicalNumberString(intStr, decStr);
-  } else {
-    const zeros = "0".repeat(k - s.length);
-    const decStr = zeros + s;
-    return formatCanonicalNumberString("0", decStr);
+function toDecimalStringFromInt(numer,k){
+  const s=String(numer);
+  if(k===0)return s;
+  if(s.length>k)return formatCanonicalNumberString(s.slice(0,s.length-k),s.slice(s.length-k));
+  return formatCanonicalNumberString("0","0".repeat(k-s.length)+s);
+}
+function divideExactString(dividend,divisor){
+  const [whole,tenth]=dividend.toString().split(".");
+  const N=Number(whole)*10+Number(tenth),g=gcd(N,divisor);
+  let numer=N/g,D=10*(divisor/g);
+  const t=countFactor(D,2),f=countFactor(D,5),k=Math.max(t,f);
+  numer*=ipow(2,k-t)*ipow(5,k-f);
+  return toDecimalStringFromInt(numer,k);
+}
+function genDividend(){
+  return Number(`${randInt(10,99)}.${randInt(1,9)}`);
+}
+function genDivisor(){return randInt(2,9)}
+function resultHasExactlyOneDecimal(dividend,divisor){
+  const [whole,tenth]=dividend.toString().split(".");
+  const N=Number(whole)*10+Number(tenth),g=gcd(N,divisor);
+  const Np=N/g,dp=divisor/g,D=10*dp;
+  const t=countFactor(D,2),f=countFactor(D,5),k=Math.max(t,f);
+  const scaledNumer=Np*ipow(2,k-t)*ipow(5,k-f);
+  return k===1 && scaledNumer%10!==0;
+}
+function requiresNoZeroInQuotient(dividend,divisor){
+  const [wholeStr,tenthStr]=dividend.toString().split(".");
+  const whole=Number(wholeStr),c=Number(tenthStr),a=Math.floor(whole/10),b=whole%10,d=divisor;
+  if(a<d)return false;
+  const r1=a%d,partial2=r1*10+b;
+  if(partial2<d)return false;
+  const r2=partial2%d,partial3=r2*10+c;
+  return partial3>=d;
+}
+function genProblem(diff){
+  for(let tries=0;tries<10000;tries++){
+    const a=genDividend(),b=genDivisor();
+    if(!resultHasExactlyOneDecimal(a,b))continue;
+    const noZero=requiresNoZeroInQuotient(a,b);
+    if(diff==="easy"&&!noZero)continue;
+    if(diff==="hard"&&noZero)continue;
+    return {a,b};
   }
+  return diff==="hard"?{a:60.5,b:5}:{a:84.2,b:2};
 }
-
-/* === Input normalization === */
 function normalizeInputCanonical(raw){
-  raw = (raw||"").trim();
-  const hasDot = raw.includes(".");
-  const hasComma = raw.includes(",");
-  if (hasDot && hasComma) return {ok:false, canonical:"", reason:"Use either '.' or ',' for decimals, not both"};
-  if (/^\+/.test(raw)) return {ok:false, canonical:"", reason:"Do not use '+' sign"};
-  if (/\s{2,}/.test(raw)) return {ok:false, canonical:"", reason:"Too many spaces"};
-  if ((raw.match(/\./g)||[]).length>1) return {ok:false, canonical:"", reason:"Too many decimal points"};
-  if ((raw.match(/,/g)||[]).length>1) return {ok:false, canonical:"", reason:"Too many decimal commas"};
-  if (/\.$/.test(raw) || /,$/.test(raw)) return {ok:false, canonical:"", reason:"Number cannot end with a decimal separator"};
-
-  const neg = raw.startsWith("-") ? "-" : "";
-  const clean = neg ? raw.slice(1) : raw;
-  const sep = hasComma ? "," : (hasDot ? "." : "");
-  const parts = sep ? clean.split(sep) : [clean];
-  const intPart = parts[0];
-  const decPart = parts[1] || "";
-
-  if (!/^\d{1,3}( \d{3})*$/.test(intPart)) return {ok:false, canonical:"", reason:"Invalid thousands spacing"};
-  if (decPart && !/^\d+$/.test(decPart)) return {ok:false, canonical:"", reason:"Invalid decimals"};
-  if (decPart.length>0 && /0$/.test(decPart)) return {ok:false, canonical:"", reason:"No trailing zeros allowed"};
-
-  const canonical = neg + intPart + (decPart ? ("." + decPart) : "");
-  if (!/^[-]?\d{1,3}( \d{3})*(\.\d+)?$/.test(canonical) && !/^[-]?\d+(\.\d+)?$/.test(canonical)){
-    return {ok:false, canonical:"", reason:"Invalid number format"};
-  }
-  return {ok:true, canonical};
+  raw=(raw||"").trim();
+  if(!raw)return {ok:false,reason:"Enter an answer."};
+  const hasDot=raw.includes("."),hasComma=raw.includes(",");
+  if(hasDot&&hasComma)return {ok:false,reason:"Use either '.' or ',' for decimals, not both."};
+  if(/^\+/.test(raw))return {ok:false,reason:"Do not use a '+' sign."};
+  if(/\s{2,}/.test(raw))return {ok:false,reason:"Check the spacing."};
+  if((raw.match(/\./g)||[]).length>1||(raw.match(/,/g)||[]).length>1)return {ok:false,reason:"Use only one decimal separator."};
+  if(/[.,]$/.test(raw))return {ok:false,reason:"The number cannot end with a decimal separator."};
+  const normalized=raw.replace(",",".");
+  const [intPart,decPart=""]=normalized.split(".");
+  if(!/^\d{1,3}( \d{3})*$/.test(intPart)&&!/^\d+$/.test(intPart))return {ok:false,reason:"Invalid number format."};
+  if(decPart&&!/^\d+$/.test(decPart))return {ok:false,reason:"Invalid decimal digits."};
+  if(decPart&&/0$/.test(decPart))return {ok:false,reason:"Do not add unnecessary trailing zeros."};
+  return {ok:true,canonical:intPart+(decPart?"."+decPart:"")};
 }
-
-/* === Sound === */
-let audioCtx=null;
-function beep(freq=880,dur=120,type="sine"){
-  if ($("#soundToggle").value!=="on") return;
-  if (!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
-  const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
-  o.type=type; o.frequency.value=freq; g.gain.value=0.12; o.connect(g); g.connect(audioCtx.destination);
-  o.start(); setTimeout(()=>o.stop(),dur);
-}
-function beepCorrect(){ beep(940,120,"square"); }
-function beepWrong(){ beep(220,180,"sawtooth"); }
-function bonusChime(){ beep(660,90,"sine"); setTimeout(()=>beep(880,120,"sine"),100); }
-
-/* ========= Exact division with terminating guarantee ========= */
-function divideExactString(dividend, divisor){
-  const parts = dividend.toString().split(".");
-  const whole = parseInt(parts[0],10);
-  const tenth = parseInt(parts[1],10); // 1 digit
-  const N = whole*10 + tenth; // integer
-  const d = divisor;
-
-  const g = gcd(N,d);
-  let numer = N / g;
-  let D = 10 * (d / g);
-
-  const t = countFactor(D,2);
-  const f = countFactor(D,5);
-  const k = Math.max(t,f);
-  const mul2 = ipow(2, k - t);
-  const mul5 = ipow(5, k - f);
-  numer = numer * mul2 * mul5; // denominator becomes 10^k
-  return toDecimalStringFromInt(numer, k);
-}
-
-/* ========= Generators ========= */
-function genDividend(){ // exactly 1 dp in [10.0, 99.9]
-  const whole = randInt(10,99);
-  const tenth = randInt(1,9);
-  return parseFloat(whole + "." + tenth);
-}
-function genDivisor(){ return randInt(2,9); }
-
-/* Termination check (should always pass anyway with the k test below) */
-function isTerminatingAfter(dividend, divisor){
-  const parts = dividend.toString().split(".");
-  const whole = parseInt(parts[0],10);
-  const tenth = parseInt(parts[1],10);
-  const N = whole*10 + tenth;
-  const g = gcd(N, divisor);
-  let D = 10 * (divisor / g);
-  while (D % 2 === 0) D/=2;
-  while (D % 5 === 0) D/=5;
-  return D === 1;
-}
-
-/* === EXACTLY ONE DECIMAL PLACE (global for all difficulties) ===
-   Compute denominator power k and numerator after scaling to 10^k.
-   We require k === 1 and scaled numerator NOT divisible by 10 (to avoid integer answers).
-*/
-function resultHasExactlyOneDecimal(dividend, divisor){
-  const parts = dividend.toString().split(".");
-  const whole = parseInt(parts[0],10);
-  const tenth = parseInt(parts[1],10);
-  const N = whole*10 + tenth;
-  const d = divisor;
-
-  const g = gcd(N,d);
-  const Np = N/g;
-  const dp = d/g;
-  let D = 10 * dp;
-
-  const t = countFactor(D,2);
-  const f = countFactor(D,5);
-  const k = Math.max(t,f);
-
-  const mul2 = ipow(2, k - t);
-  const mul5 = ipow(5, k - f);
-  const scaledNumer = Np * mul2 * mul5;
-
-  return (k === 1) && (scaledNumer % 10 !== 0);
-}
-
-/* === Easy-mode filter: forbid any 0 in quotient at tens, ones, tenths ===
-   dividend = ab.c, divisor = d (2..9)
-   Step1 tens:  a >= d (else 0 at tens)
-   Step2 ones: (a%d)*10 + b >= d  (else 0 at ones)
-   Step3 tenths: ( ((a%d)*10 + b) % d )*10 + c >= d  (else 0 at tenths)
-*/
-function requiresNoZeroInQuotient(dividend, divisor){
-  const parts = dividend.toString().split(".");
-  const whole = parseInt(parts[0],10);       // 10..99
-  const c = parseInt(parts[1],10);           // tenths digit 1..9
-  const a = Math.floor(whole/10);            // tens digit
-  const b = whole % 10;                      // ones digit
-  const d = divisor;
-
-  if (a < d) return false;
-  const r1 = a % d;
-  const partial2 = r1*10 + b;
-  if (partial2 < d) return false;
-  const r2 = partial2 % d;
-  const partial3 = r2*10 + c;
-  if (partial3 < d) return false;
-
-  return true;
-}
-
-/* ========= Problem selection respecting difficulty ========= */
-function currentDifficulty(){ return $("#modeToggle").value; }
-function genProblem(){
-  const diff = currentDifficulty();
-  let a, b;
-  do{
-    a = genDividend();
-    b = genDivisor();
-  } while(
-    !isTerminatingAfter(a,b) ||
-    !resultHasExactlyOneDecimal(a,b) ||
-    (diff === "easy" && !requiresNoZeroInQuotient(a,b))
-  );
-  return {a,b};
-}
-
-/* ========= State & DOM ========= */
-const state = {
-  a:null, b:null, ans:"", total:0, correct:0, streak:0, score:0,
-  wrongLog:[], timer:{mode:"off",left:0,t:null}, awaitingNext:false
-};
-const questionEl = $("#question"), answerInput=$("#answerInput"), statusEl=$("#status"),
-      stepsBox=$("#steps"), stepsList=$("#stepsList"), kTotal=$("#kTotal"), kCorrect=$("#kCorrect"),
-      kAcc=$("#kAcc"), kScore=$("#kScore"), kStreak=$("#kStreak"), wrongCount=$("#wrongCount"),
-      wrongList=$("#wrongList"), toast=$("#toast"), submitBtn=$("#submitBtn"), nextBtn=$("#nextBtn");
-
-/* ========= Formatting helpers ========= */
-function formatCanonical(n){
-  let s = String(n);
-  if (!isFinite(n)) return s;
-  s = Number(n).toString();
-  let negative = "";
-  if (s.startsWith("-")){ negative="-"; s=s.slice(1); }
-  let [intPart, decPart=""] = s.split(".");
-  if (s.includes("e")||s.includes("E")){
-    const asNum = Number(negative + s);
-    s = asNum.toFixed(10);
-    negative = s.startsWith("-")?"-":"";
-    if (negative) s = s.slice(1);
-    [intPart, decPart=""] = s.split(".");
-  }
-  decPart = decPart.replace(/0+$/,"");
-  intPart = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  return negative + (decPart ? (intPart + "." + decPart) : intPart);
-}
-function displayNumber(x){ return formatCanonical(x); }
-
-/* ========= Steps ========= */
 function buildSteps(a,b,ans){
-  const parts = a.toString().split(".");
-  const whole = parts[0], tenth = parts[1];
-  const N = parseInt(whole,10)*10 + parseInt(tenth,10);
-  const g = gcd(N,b);
-  const Np = N/g, dp = b/g;
-  const D = 10 * dp;
-
-  let t = countFactor(D,2), f = countFactor(D,5);
-  const k = Math.max(t,f);
-  const mul2 = ipow(2, k - t), mul5 = ipow(5, k - f);
-  const scaledNumer = Np * mul2 * mul5;
-
-  const lines = [
-    `Write the dividend as a fraction: ${displayNumber(a)} = ${N}/10`,
-    `Set up the division: (${N}/10) ÷ ${b} = ${N}/(10 × ${b})`,
-    g>1 ? `Cancel common factor with ${b}: gcd(${N}, ${b}) = ${g} ⇒ ${N}/${b} → ${Np}/${dp}` :
-           `No common factors to cancel with ${b}.`,
-    `Denominator now: 10 × ${dp} = ${D}.`,
-    `Since ${D} has only 2s and 5s as prime factors, the decimal will terminate.`,
-    `Scale numerator so denominator becomes 10^${k}: multiply by 2^${Math.max(0,k-t)} × 5^${Math.max(0,k-f)}.`,
-    `Compute exact decimal: ${scaledNumer} ÷ 10^${k} = <strong>${ans}</strong>`
+  return [
+    `Set up the division: ${a} ÷ ${b}.`,
+    `Work from left to right using long division.`,
+    `Bring the decimal point straight up into the quotient.`,
+    `Exact answer: ${ans}`
   ];
-  stepsList.innerHTML = lines.map(s=>`<li>${s}</li>`).join("");
-  stepsBox.classList.remove("hidden");
 }
 
-/* ========= Game flow ========= */
+let difficulty="easy";
+let state={a:null,b:null,ans:"",evaluated:false,correct:0,incorrect:0};
+
 function newProblem(){
-  stepsBox.classList.add("hidden"); stepsList.innerHTML="";
-  const {a,b} = genProblem();
-  const ans = divideExactString(a,b);
-  state.a=a; state.b=b; state.ans=ans; state.awaitingNext=false;
-  submitBtn.textContent="Submit (Enter)";
-  nextBtn.disabled=false;
-  questionEl.textContent = `${displayNumber(a)} ÷ ${displayNumber(b)} = ?`;
-  statusSet("ready","Solve the problem and submit your answer.");
-  answerInput.value=""; answerInput.focus();
+  const {a,b}=genProblem(difficulty);
+  state.a=a;state.b=b;state.ans=divideExactString(a,b);state.evaluated=false;
+  $("question").textContent=`${a} ÷ ${b} = ?`;
+  $("answerInput").value="";$("answerInput").disabled=false;$("submitBtn").disabled=false;$("nextBtn").disabled=true;
+  $("status").className="status";$("status").textContent="Solve the problem above.";
+  $("steps").style.display="none";$("steps").innerHTML="";
+  $("answerInput").focus();
 }
-function statusSet(kind,msg){
-  statusEl.classList.remove("ok","no");
-  if (kind==="ok") statusEl.classList.add("ok");
-  if (kind==="no") statusEl.classList.add("no");
-  statusEl.querySelector(".msg").innerHTML = msg;
-}
-function logWrong(your){
-  wrongCount.textContent = String(state.wrongLog.length+1);
-  const qText = `${displayNumber(state.a)} ÷ ${displayNumber(state.b)}`;
-  state.wrongLog.push({q:qText,your:your,correct:state.ans});
-  const div = document.createElement("div");
-  div.className="wq";
-  div.innerHTML = `<div class="n">#${state.wrongLog.length}</div>
-                   <div class="q">${qText}</div>
-                   <div class="a">Ans: ${state.ans}</div>
-                   <div class="muted">You: ${your||"—"}</div>`;
-  wrongList.prepend(div);
-}
-function accPct(){ return state.total===0 ? "0%" : Math.round((state.correct/state.total)*100)+"%"; }
-function refreshKPIs(){ $("#kTotal").textContent=state.total; $("#kCorrect").textContent=state.correct; $("#kStreak").textContent=state.streak; $("#kScore").textContent=state.score; $("#kAcc").textContent=accPct(); }
-
 function checkAnswer(){
-  if (state.awaitingNext){ handleNext(); return; }
-  const raw = answerInput.value;
-  const valid = normalizeInputCanonical(raw);
-  const correctAns = state.ans;
-
-  if (!valid.ok){
-    beepWrong(); state.total++; state.streak=0;
-    $("#kTotal").textContent=state.total; $("#kStreak").textContent=state.streak;
-    statusSet("no", `Format error: ${valid.reason}`);
-    buildSteps(state.a, state.b, correctAns);
-    logWrong(raw); refreshKPIs(); return;
-  }
-  if (valid.canonical !== correctAns){
-    beepWrong(); state.total++; state.streak=0;
-    $("#kTotal").textContent=state.total; $("#kStreak").textContent=state.streak;
-    statusSet("no", `✖ Incorrect. Correct answer is ${correctAns}`);
-    buildSteps(state.a, state.b, correctAns);
-    logWrong(valid.canonical); refreshKPIs(); return;
+  if(state.evaluated)return;
+  const valid=normalizeInputCanonical($("answerInput").value);
+  if(!valid.ok){
+    $("status").className="status";$("status").textContent=valid.reason;return;
   }
 
-  // Correct
-  beepCorrect();
-  state.total++; state.correct++; state.streak++;
-  let add=10; if (state.streak>0 && state.streak%5===0){ add+=5; showToast("Streak bonus! +5"); bonusChime(); }
-  state.score += add;
-  refreshKPIs();
+  state.evaluated=true;
+  $("answerInput").disabled=true;$("submitBtn").disabled=true;$("nextBtn").disabled=false;
+  $("steps").innerHTML=buildSteps(state.a,state.b,state.ans).join("<br>");
 
-  state.awaitingNext = true;
-  submitBtn.textContent = "Next (Enter)";
-  statusSet("ok","✔ Correct! Press <strong>Enter</strong> or click <strong>Next</strong> for a new problem.");
-  stepsBox.classList.add("hidden");
-}
-function handleNext(){ if (state.awaitingNext) newProblem(); else answerInput.focus(); }
-
-/* ========= Timer ========= */
-function startTimer(seconds){
-  clearTimer(); state.timer.left=seconds;
-  $("#timeLeft").textContent = seconds>0 ? `⏱ ${seconds}s` : "";
-  state.timer.t = setInterval(()=>{
-    state.timer.left--; $("#timeLeft").textContent = `⏱ ${state.timer.left}s`;
-    if (state.timer.left<=0){ clearTimer(); statusSet("no","Time! Session summary shown on the right."); }
-  },1000);
-}
-function clearTimer(){ if (state.timer.t){ clearInterval(state.timer.t); state.timer.t=null; } $("#timeLeft").textContent=""; }
-
-/* ========= Worksheet ========= */
-function genWorksheetItem(i){
-  const {a,b} = genProblem();
-  const ans = divideExactString(a,b);
-  const el = document.createElement("div");
-  el.className="wq";
-  el.innerHTML = `
-   <div class="n">${i}.</div>
-   <div class="q">${displayNumber(a)} ÷ ${displayNumber(b)} = ______</div>
-   <div class="a hidden" aria-hidden="true">Answer: ${ans}</div>
-   <div class="flex">
-     <button class="btn-sm accent revealOne">Reveal</button>
-     <button class="btn-sm bad hideOne hidden">Hide</button>
-   </div>`;
-  const revealBtn = el.querySelector(".revealOne");
-  const hideBtn = el.querySelector(".hideOne");
-  const ansEl = el.querySelector(".a");
-  revealBtn.addEventListener("click",()=>{ ansEl.classList.remove("hidden"); ansEl.setAttribute("aria-hidden","false"); hideBtn.classList.remove("hidden"); revealBtn.classList.add("hidden"); });
-  hideBtn.addEventListener("click",()=>{ ansEl.classList.add("hidden"); ansEl.setAttribute("aria-hidden","true"); hideBtn.classList.add("hidden"); revealBtn.classList.remove("hidden"); });
-  return el;
-}
-function genWorksheetSet(n){ const list=$("#wsList"); list.innerHTML=""; for(let i=1;i<=n;i++) list.appendChild(genWorksheetItem(i)); }
-function revealAllWs(show){
-  $("#wsList").querySelectorAll(".wq").forEach(card=>{
-    const ansEl = card.querySelector(".a"), rb = card.querySelector(".revealOne"), hb = card.querySelector(".hideOne");
-    if (show){ ansEl.classList.remove("hidden"); ansEl.setAttribute("aria-hidden","false"); hb.classList.remove("hidden"); rb.classList.add("hidden"); }
-    else { ansEl.classList.add("hidden"); ansEl.setAttribute("aria-hidden","true"); hb.classList.add("hidden"); rb.classList.remove("hidden"); }
-  });
-}
-
-/* ========= UI wiring ========= */
-$("#tab-game").addEventListener("click",()=>switchTab("game"));
-$("#tab-worksheet").addEventListener("click",()=>switchTab("ws"));
-function switchTab(which){
-  const isGame = which==="game";
-  $("#tab-game").classList.toggle("active",isGame);
-  $("#tab-worksheet").classList.toggle("active",!isGame);
-  $("#panel-game").classList.toggle("hidden",!isGame);
-  $("#panel-worksheet").classList.toggle("hidden",isGame);
-}
-nextBtn.addEventListener("click", handleNext);
-submitBtn.addEventListener("click", checkAnswer);
-$("#clearBtn").addEventListener("click", ()=>{ answerInput.value=""; answerInput.focus(); });
-
-document.addEventListener("keydown", e=>{
-  if (e.key==="Enter"){
-    if (!$("#panel-game").classList.contains("hidden")){
-      if (state.awaitingNext) handleNext(); else checkAnswer();
-    }
-  } else if (e.key==="Escape"){
-    if (!$("#panel-game").classList.contains("hidden")) { answerInput.value=""; }
+  if(valid.canonical===state.ans){
+    state.correct++;$("correct").textContent=state.correct;
+    $("status").className="status ok";$("status").textContent="Correct!";
+  }else{
+    state.incorrect++;$("incorrect").textContent=state.incorrect;
+    $("status").className="status no";$("status").textContent=`Incorrect. Correct answer: ${state.ans}`;
+    $("steps").style.display="block";
   }
+}
+function clearAnswer(){
+  if(state.evaluated)return;
+  $("answerInput").value="";$("answerInput").focus();
+}
+
+document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".level").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");difficulty=b.dataset.diff;newProblem();
+}));
+$("newBtn").addEventListener("click",newProblem);
+$("submitBtn").addEventListener("click",checkAnswer);
+$("nextBtn").addEventListener("click",newProblem);
+$("clearBtn").addEventListener("click",clearAnswer);
+$("answerInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){e.preventDefault();state.evaluated?newProblem():checkAnswer()}
+  else if(e.key==="Escape"){e.preventDefault();clearAnswer()}
 });
 
-$("#timerToggle").addEventListener("change", e=>{
-  const v=e.target.value; clearTimer();
-  if (v==="off"){ state.timer.mode="off"; return; }
-  state.timer.mode="on"; startTimer(parseInt(v,10));
-});
-$("#contrastToggle").addEventListener("change", e=>{
-  document.documentElement.classList.toggle("contrast", e.target.value==="on");
-});
-$("#genWs").addEventListener("click", ()=>genWorksheetSet(parseInt($("#wsCount").value,10)));
-$("#revealAll").addEventListener("click", ()=>revealAllWs(true));
-$("#hideAll").addEventListener("click", ()=>revealAllWs(false));
-$("#modeToggle").addEventListener("change", ()=>{ newProblem(); });
+function showPractice(){
+  $("practiceTab").classList.add("active");$("worksheetTab").classList.remove("active");
+  $("practiceCard").style.display="block";$("worksheetCard").style.display="none";
+}
+function showWorksheet(){
+  $("worksheetTab").classList.add("active");$("practiceTab").classList.remove("active");
+  $("practiceCard").style.display="none";$("worksheetCard").style.display="block";
+}
+$("practiceTab").addEventListener("click",showPractice);
+$("worksheetTab").addEventListener("click",showWorksheet);
 
-/* ========= Toast ========= */
-let toastTimer=null;
-function showToast(text){ toast.textContent=text; toast.style.display="block"; clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.style.display="none",1400); }
+function wsItem(i){
+  const {a,b}=genProblem(difficulty),ans=divideExactString(a,b);
+  const card=document.createElement("div");card.className="wq";
+  const q=document.createElement("div");q.className="q";q.textContent=`${i}. ${a} ÷ ${b} =`;
+  const aEl=document.createElement("div");aEl.className="a";aEl.textContent=`Answer: ${ans}`;
+  const btn=document.createElement("button");btn.type="button";btn.className="no-print";btn.textContent="Reveal";
+  btn.addEventListener("click",()=>{aEl.classList.toggle("show");btn.textContent=aEl.classList.contains("show")?"Hide":"Reveal"});
+  card.append(q,aEl,btn);return card;
+}
+function generateWorksheet(){
+  const n=Number($("wsCount").value),list=$("wsList");list.innerHTML="";
+  for(let i=1;i<=n;i++)list.appendChild(wsItem(i));
+  const labels={easy:"Foundation",medium:"Core",hard:"Challenge"};
+  $("wsMeta").textContent=`${labels[difficulty]} • ${n} questions`;
+  $("revealAll").disabled=$("hideAll").disabled=$("printBtn").disabled=false;
+}
+$("genWs").addEventListener("click",generateWorksheet);
+$("revealAll").addEventListener("click",()=>document.querySelectorAll(".wq .a").forEach(x=>x.classList.add("show")));
+$("hideAll").addEventListener("click",()=>document.querySelectorAll(".wq .a").forEach(x=>x.classList.remove("show")));
+$("printBtn").addEventListener("click",()=>window.print());
 
-/* ========= Init ========= */
-function init(){ refreshKPIs(); newProblem(); }
-function refreshKPIs(){ $("#kTotal").textContent=state.total; $("#kCorrect").textContent=state.correct; $("#kStreak").textContent=state.streak; $("#kScore").textContent=state.score; $("#kAcc").textContent=accPct(); }
-function accPct(){ return state.total===0 ? "0%" : Math.round((state.correct/state.total)*100)+"%"; }
-init();
-
-/* ========= Hidden Developer Tests (?dev=1) ========= */
-(function devTests(){
-  const params = new URLSearchParams(location.search);
-  if (params.get("dev")!=="1") return;
-  const panel=document.createElement("div"); panel.className="panel"; panel.style.marginTop="18px";
-  const pre=document.createElement("pre"); pre.style.whiteSpace="pre-wrap"; pre.style.fontSize="14px";
-  pre.style.background="#0b0b0b"; pre.style.padding="10px"; pre.style.borderRadius="10px"; pre.style.border="1px solid var(--divider)";
-  function assert(name,cond){ return `${cond?"✅":"❌"} ${name}`; }
-
-  // Sample generations to sanity-check constraints
-  let okOneDecimal=true, okEasy=true;
-  for(let i=0;i<300;i++){
-    const a = genDividend(), b = genDivisor();
-    if (!resultHasExactlyOneDecimal(a,b)) { okOneDecimal=false; break; }
-  }
-  for(let i=0;i<300;i++){
-    const a = genDividend(), b = genDivisor();
-    if (isTerminatingAfter(a,b) && !requiresNoZeroInQuotient(a,b)) { okEasy=false; break; }
-  }
-
-  const t41 = divideExactString(23.4,6)==="3.9";
-  const t42 = divideExactString(84.2,2)==="42.1";
-  const t43 = divideExactString(12.6,9)==="1.4";
-  const f2 = formatCanonical(1234567);
-  const ok5 = (f2==="1 234 567");
-  const ok6a = normalizeInputCanonical("3.9").ok===true;
-  const ok6b = normalizeInputCanonical("3,9").ok===true;
-  const ok7 = normalizeInputCanonical("1,234.5").ok===false;
-  const ok8a = normalizeInputCanonical("12,0").ok===false;
-  const ok8b = normalizeInputCanonical("140.40").ok===false;
-
-  pre.textContent = [
-    "Developer Tests (enabled by ?dev=1)",
-    assert("Global: exactly one decimal place", okOneDecimal),
-    assert("Easy-mode zero-free filter logic (spot-check)", okEasy),
-    assert("Exact division 23.4/6 = 3.9", t41),
-    assert("Exact division 84.2/2 = 42.1", t42),
-    assert("Exact division 12.6/9 = 1.4", t43),
-    assert("Thousands spacing formatting", ok5),
-    assert("Accepts '.' and ','", ok6a && ok6b),
-    assert("Rejects mixed separators", ok7),
-    assert("Rejects trailing zeros", ok8a && ok8b),
-  ].join("\n");
-  panel.appendChild(pre); document.querySelector(".wrap").appendChild(panel);
+window.__MMM_TEST__={genProblem,resultHasExactlyOneDecimal,requiresNoZeroInQuotient,divideExactString};
+newProblem();
 })();
 </script>
 </body>
