@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -196,6 +195,66 @@
   }
 
   #answer[readonly]{opacity:.82}
+
+  .fraction-answer{
+    width:min(360px,100%);
+    min-height:70px;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+  }
+
+  .fraction-answer.active{display:flex}
+
+  .fraction-answer input{
+    border:1px solid var(--border);
+    border-radius:11px;
+    background:var(--input);
+    color:var(--ink);
+    outline:none;
+    text-align:center;
+    font-weight:750;
+  }
+
+  .fraction-answer input:focus{
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(106,169,255,.16);
+  }
+
+  #wholeAnswer{
+    width:104px;
+    height:64px;
+    padding:8px 10px;
+    font-size:28px;
+  }
+
+  .fraction-stack-input{
+    width:92px;
+    display:grid;
+    grid-template-rows:1fr 1fr;
+    gap:0;
+  }
+
+  .fraction-stack-input input{
+    width:100%;
+    height:40px;
+    padding:4px 8px;
+    font-size:21px;
+    border-radius:9px;
+  }
+
+  #numeratorAnswer{
+    border-bottom-left-radius:0;
+    border-bottom-right-radius:0;
+    border-bottom:2px solid var(--ink);
+  }
+
+  #denominatorAnswer{
+    border-top-left-radius:0;
+    border-top-right-radius:0;
+    border-top:0;
+  }
 
   .btn{
     min-height:48px;
@@ -396,6 +455,7 @@
     .seg button{flex:1;min-width:0;padding:10px 8px}
     .answer-row{display:grid;grid-template-columns:1fr 1fr}
     #answer{grid-column:1/-1;width:100%}
+    .fraction-answer{grid-column:1/-1;width:100%}
     .btn{width:100%}
     .problem{min-height:72px;margin-bottom:18px}
     .worksheet-toolbar{width:100%}
@@ -443,6 +503,13 @@
 
       <div class="answer-row">
         <input id="answer" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Your answer" placeholder="e.g. 0.75" />
+        <div id="fractionAnswer" class="fraction-answer" aria-label="Fraction answer">
+          <input id="wholeAnswer" type="text" inputmode="numeric" autocomplete="off" aria-label="Whole number" placeholder="0" />
+          <div class="fraction-stack-input" aria-label="Fraction">
+            <input id="numeratorAnswer" type="text" inputmode="numeric" autocomplete="off" aria-label="Numerator" placeholder="3" />
+            <input id="denominatorAnswer" type="text" inputmode="numeric" autocomplete="off" aria-label="Denominator" placeholder="4" />
+          </div>
+        </div>
         <button id="check" class="btn primary">Check</button>
         <button id="next" class="btn secondary" disabled>Next</button>
       </div>
@@ -638,6 +705,68 @@
     return a[0] * b[1] === a[1] * b[0];
   }
 
+  function parseWholeField(text) {
+    const s = text.trim();
+    if (s === '') return 0;
+    if (!/^\d+$/.test(s)) return null;
+    return Number(s);
+  }
+
+  function parseFractionFields() {
+    const whole = parseWholeField($('#wholeAnswer').value);
+    const nText = $('#numeratorAnswer').value.trim();
+    const dText = $('#denominatorAnswer').value.trim();
+
+    if (whole === null || !/^\d+$/.test(nText) || !/^\d+$/.test(dText)) return null;
+
+    const n = Number(nText);
+    const d = Number(dText);
+    if (!d) return null;
+
+    return [whole * d + n, d];
+  }
+
+  function fractionInputs() {
+    return [$('#wholeAnswer'), $('#numeratorAnswer'), $('#denominatorAnswer')];
+  }
+
+  function clearFractionInputs() {
+    fractionInputs().forEach(input => {
+      input.value = '';
+      input.readOnly = false;
+    });
+  }
+
+  function setAnswerEntryForCurrentProblem() {
+    const isFractionAnswer = state.current.type === 'fraction';
+    $('#answer').style.display = isFractionAnswer ? 'none' : '';
+    $('#fractionAnswer').classList.toggle('active', isFractionAnswer);
+
+    if (isFractionAnswer) {
+      clearFractionInputs();
+      $('#wholeAnswer').focus();
+    } else {
+      $('#answer').value = '';
+      $('#answer').readOnly = false;
+      $('#answer').inputMode = state.current.inputMode;
+      $('#answer').placeholder = state.current.placeholder;
+      $('#answer').focus();
+    }
+  }
+
+  function lockAnswerEntry() {
+    if (state.current.type === 'fraction') {
+      fractionInputs().forEach(input => input.readOnly = true);
+    } else {
+      $('#answer').readOnly = true;
+    }
+  }
+
+  function focusCurrentAnswer() {
+    if (state.current.type === 'fraction') $('#wholeAnswer').focus();
+    else $('#answer').focus();
+  }
+
   const $ = selector => document.querySelector(selector);
   const $$ = selector => Array.from(document.querySelectorAll(selector));
 
@@ -693,10 +822,7 @@
 
     $('#instruction').textContent = state.current.instruction;
     $('#problem').innerHTML = state.current.displayHTML;
-    $('#answer').value = '';
-    $('#answer').readOnly = false;
-    $('#answer').inputMode = state.current.inputMode;
-    $('#answer').placeholder = state.current.placeholder;
+    setAnswerEntryForCurrentProblem();
     $('#check').disabled = false;
     $('#next').disabled = true;
     $('#feedback').textContent = '';
@@ -704,27 +830,25 @@
     $('#solution').hidden = true;
     $('#solution').open = false;
     $('#solutionContent').innerHTML = '';
-    $('#answer').focus();
   }
 
   function showNeutral(message) {
     $('#feedback').textContent = message;
     $('#feedback').className = 'feedback neutral';
-    $('#answer').focus();
+    focusCurrentAnswer();
   }
 
   function submitAnswer() {
     if (!state.current || state.evaluated) return;
 
-    const raw = $('#answer').value.trim();
-    if (!raw) {
-      showNeutral('Enter an answer first.');
-      return;
-    }
-
     let isCorrect = false;
 
     if (state.current.type === 'decimal') {
+      const raw = $('#answer').value.trim();
+      if (!raw) {
+        showNeutral('Enter an answer first.');
+        return;
+      }
       const value = parseDecimal(raw);
       if (value === null) {
         showNeutral('Enter a decimal number.');
@@ -732,11 +856,9 @@
       }
       isCorrect = Math.abs(value - state.current.item.value) < 1e-9;
     } else {
-      const userFraction = parseFractionValue(raw);
+      const userFraction = parseFractionFields();
       if (!userFraction) {
-        showNeutral(state.current.item.whole
-          ? 'Enter a fraction or mixed number such as 2 3/4.'
-          : 'Enter a fraction such as 3/4.');
+        showNeutral('Enter the numerator and denominator. Use the whole-number box only when needed.');
         return;
       }
       isCorrect = equivalentFractions(userFraction, improperPair(state.current.item));
@@ -744,7 +866,7 @@
 
     // Lock the problem before changing totals so rapid clicks/keypresses cannot count twice.
     state.evaluated = true;
-    $('#answer').readOnly = true;
+    lockAnswerEntry();
     $('#check').disabled = true;
     $('#next').disabled = false;
 
@@ -802,7 +924,7 @@
   $('#check').addEventListener('click', submitAnswer);
   $('#next').addEventListener('click', nextProblem);
 
-  $('#answer').addEventListener('keydown', event => {
+  function handleAnswerKeydown(event) {
     if (event.key === 'Enter') {
       event.preventDefault();
       if (event.repeat) return;
@@ -811,10 +933,16 @@
     }
 
     if (event.key === 'Escape' && !state.evaluated) {
-      $('#answer').value = '';
+      if (state.current.type === 'fraction') clearFractionInputs();
+      else $('#answer').value = '';
       $('#feedback').textContent = '';
       $('#feedback').className = 'feedback';
+      focusCurrentAnswer();
     }
+  }
+
+  [$('#answer'), ...fractionInputs()].forEach(input => {
+    input.addEventListener('keydown', handleAnswerKeydown);
   });
 
   function worksheetItems(count) {
