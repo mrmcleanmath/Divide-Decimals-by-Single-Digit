@@ -7,8 +7,8 @@
 <title>Divide Decimals ÷ Single-Digit – Mr. McLean Math</title>
 <style>
 :root{
-  --bg:#111;--card:#1b1b1b;--ink:#fafafa;--muted:#b9b9b9;--accent:#4cc9f0;
-  --good:#2bdc6e;--bad:#ff5a5a;--divider:#2a2a2a;--shadow:0 8px 24px rgba(0,0,0,.3);
+--bg:#111;--card:#1b1b1b;--ink:#fafafa;--muted:#b9b9b9;--accent:#4cc9f0;
+--good:#2bdc6e;--bad:#ff5a5a;--divider:#2a2a2a;--shadow:0 8px 24px rgba(0,0,0,.3);
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
@@ -43,81 +43,81 @@ select{font:inherit;background:#0e0e0e;color:var(--ink);border:1px solid var(--d
 .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:14px}
 @media(max-width:650px){.ws-grid{grid-template-columns:1fr}.answer-row{align-items:stretch}.answer-row input{width:100%}}
 @media print{
-  body{background:#fff;color:#000}.wrap{max-width:none;padding:0}
-  header,#practiceCard,.no-print,.footer{display:none!important}
-  #worksheetCard{display:block!important;background:#fff;color:#000;border:0;box-shadow:none;padding:0}
-  .ws-grid{grid-template-columns:repeat(2,1fr)}
-  .wq{background:#fff;color:#000;border-color:#000}.wq .a{display:none!important}
+body{background:#fff;color:#000}.wrap{max-width:none;padding:0}
+header,#practiceCard,.no-print,.footer{display:none!important}
+#worksheetCard{display:block!important;background:#fff;color:#000;border:0;box-shadow:none;padding:0}
+.ws-grid{grid-template-columns:repeat(2,1fr)}
+.wq{background:#fff;color:#000;border-color:#000}.wq .a{display:none!important}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div>
-    <h1>Divide Decimals ÷ Single-Digit</h1>
-    <div class="sub">Divide a one-decimal-place number by a single digit. Answers are exact.</div>
-  </div>
-  <div class="tabs">
-    <button id="practiceTab" class="active" type="button">Practice</button>
-    <button id="worksheetTab" type="button">Worksheet</button>
-  </div>
+<div>
+<h1>Divide Decimals ÷ Single-Digit</h1>
+<div class="sub">Divide a one-decimal-place number by a single digit. Answers are exact.</div>
+</div>
+<div class="tabs">
+<button id="practiceTab" class="active" type="button">Practice</button>
+<button id="worksheetTab" type="button">Worksheet</button>
+</div>
 </header>
-
+<br>
 <section id="practiceCard" class="card">
-  <div class="toolbar">
-    <div>
-      <div class="label">Difficulty</div>
-      <div class="levels">
-        <button class="level active" data-diff="easy" type="button">Foundation</button>
-        <button class="level" data-diff="medium" type="button">Core</button>
-        <button class="level" data-diff="hard" type="button">Challenge</button>
-      </div>
-    </div>
-    <button id="newBtn" type="button">New Question</button>
-  </div>
-
-  <div id="question" class="question"></div>
-  <div class="prompt">Enter the exact answer using “.” or “,”. Do not add unnecessary trailing zeros.</div>
-
-  <div class="answer-row">
-    <input id="answerInput" type="text" inputmode="decimal" autocomplete="off" placeholder="Answer">
-    <button id="submitBtn" class="primary" type="button">Check</button>
-    <button id="nextBtn" type="button" disabled>Next</button>
-    <button id="clearBtn" type="button">Clear</button>
-  </div>
-
-  <div id="status" class="status">Solve the problem above.</div>
-  <div id="steps" class="steps"></div>
-
-  <div class="stats">
-    <div class="stat">Correct: <span id="correct">0</span></div>
-    <div class="stat">Incorrect: <span id="incorrect">0</span></div>
-  </div>
+<div class="toolbar">
+<div>
+<div class="label">Difficulty</div>
+<div class="levels">
+<button class="level active" data-diff="easy" type="button">Foundation</button>
+<button class="level" data-diff="medium" type="button">Core</button>
+<button class="level" data-diff="hard" type="button">Challenge</button>
+</div>
+</div>
+<button id="newBtn" type="button">New Question</button>
+</div>
+<br>
+<div id="question" class="question"></div>
+<div class="prompt">Enter the exact answer using “.” or “,”. Do not add unnecessary trailing zeros.</div>
+<br>
+<div class="answer-row">
+<input id="answerInput" type="text" inputmode="decimal" autocomplete="off" placeholder="Answer">
+<button id="submitBtn" class="primary" type="button">Check</button>
+<button id="nextBtn" type="button" disabled>Next</button>
+<button id="clearBtn" type="button">Clear</button>
+</div>
+<br>
+<div id="status" class="status">Solve the problem above.</div>
+<div id="steps" class="steps"></div>
+<br>
+<div class="stats">
+<div class="stat">Correct: <span id="correct">0</span></div>
+<div class="stat">Incorrect: <span id="incorrect">0</span></div>
+</div>
 </section>
-
+<br>
 <section id="worksheetCard" class="card worksheet">
-  <div class="ws-top">
-    <div>
-      <div style="font-size:19px;font-weight:900">Worksheet</div>
-      <div id="wsMeta" class="sub">Divide each decimal by the whole number.</div>
-    </div>
-    <div class="row no-print">
-      <label style="font-size:13px;font-weight:800">Questions
-        <select id="wsCount"><option>5</option><option>10</option><option>15</option></select>
-      </label>
-      <button id="genWs" class="primary" type="button">Generate</button>
-      <button id="revealAll" type="button" disabled>Reveal All</button>
-      <button id="hideAll" type="button" disabled>Hide All</button>
-      <button id="printBtn" type="button" disabled>Print</button>
-    </div>
-  </div>
-  <div id="wsList" class="ws-grid"></div>
+<div class="ws-top">
+<div>
+<div style="font-size:19px;font-weight:900">Worksheet</div>
+<div id="wsMeta" class="sub">Divide each decimal by the whole number.</div>
+</div>
+<div class="row no-print">
+<label style="font-size:13px;font-weight:800">Questions
+<select id="wsCount"><option>5</option><option>10</option><option>15</option></select>
+</label>
+<button id="genWs" class="primary" type="button">Generate</button>
+<button id="revealAll" type="button" disabled>Reveal All</button>
+<button id="hideAll" type="button" disabled>Hide All</button>
+<button id="printBtn" type="button" disabled>Print</button>
+</div>
+</div>
+<div id="wsList" class="ws-grid"></div>
 </section>
-
+<br>
 <div class="footer">Created by Mr. McLean Math.</div>
 </div>
-
+<br>
 <script>
 (() => {
 "use strict";
@@ -126,166 +126,194 @@ const randInt=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1}
 function countFactor(n,p){let c=0;while(n%p===0){n/=p;c++}return c}
 function ipow(base,exp){let r=1;while(exp-->0)r*=base;return r}
-
 function formatCanonicalNumberString(intStr,decStr){
-  intStr=intStr.replace(/\B(?=(\d{3})+(?!\d))/g," ");
-  decStr=(decStr||"").replace(/0+$/,"");
-  return decStr?`${intStr}.${decStr}`:intStr;
+intStr=intStr.replace(/\B(?=(\d{3})+(?!\d))/g," ");
+decStr=(decStr||"").replace(/0+$/,"");
+return decStr?`${intStr}.${decStr}`:intStr;
 }
 function toDecimalStringFromInt(numer,k){
-  const s=String(numer);
-  if(k===0)return s;
-  if(s.length>k)return formatCanonicalNumberString(s.slice(0,s.length-k),s.slice(s.length-k));
-  return formatCanonicalNumberString("0","0".repeat(k-s.length)+s);
+const s=String(numer);
+if(k===0)return s;
+if(s.length>k)return formatCanonicalNumberString(s.slice(0,s.length-k),s.slice(s.length-k));
+return formatCanonicalNumberString("0","0".repeat(k-s.length)+s);
 }
 function divideExactString(dividend,divisor){
-  const [whole,tenth]=dividend.toString().split(".");
-  const N=Number(whole)*10+Number(tenth),g=gcd(N,divisor);
-  let numer=N/g,D=10*(divisor/g);
-  const t=countFactor(D,2),f=countFactor(D,5),k=Math.max(t,f);
-  numer*=ipow(2,k-t)*ipow(5,k-f);
-  return toDecimalStringFromInt(numer,k);
+  // All generated problems are guaranteed to have an exact answer
+  // with exactly one decimal place.
+  const N=Math.round(dividend*10);
+  const quotientTenths=N/divisor;
+  const whole=Math.floor(quotientTenths/10);
+  const tenth=quotientTenths%10;
+  return `${whole}.${tenth}`;
 }
 function genDividend(){
-  return Number(`${randInt(10,99)}.${randInt(1,9)}`);
+return Number(`${randInt(10,99)}.${randInt(1,9)}`);
 }
 function genDivisor(){return randInt(2,9)}
 function resultHasExactlyOneDecimal(dividend,divisor){
-  const [whole,tenth]=dividend.toString().split(".");
-  const N=Number(whole)*10+Number(tenth),g=gcd(N,divisor);
-  const Np=N/g,dp=divisor/g,D=10*dp;
-  const t=countFactor(D,2),f=countFactor(D,5),k=Math.max(t,f);
-  const scaledNumer=Np*ipow(2,k-t)*ipow(5,k-f);
-  return k===1 && scaledNumer%10!==0;
+  const N=Math.round(dividend*10);
+
+  // N / divisor is the quotient measured in tenths.
+  // It must be an integer, and its final digit must be non-zero,
+  // otherwise the answer would not have exactly one decimal place.
+  if(N%divisor!==0)return false;
+  const quotientTenths=N/divisor;
+  return quotientTenths%10!==0;
 }
-function requiresNoZeroInQuotient(dividend,divisor){
-  const [wholeStr,tenthStr]=dividend.toString().split(".");
-  const whole=Number(wholeStr),c=Number(tenthStr),a=Math.floor(whole/10),b=whole%10,d=divisor;
-  if(a<d)return false;
-  const r1=a%d,partial2=r1*10+b;
-  if(partial2<d)return false;
-  const r2=partial2%d,partial3=r2*10+c;
-  return partial3>=d;
+function longDivisionProfile(dividend,divisor){
+  const N=Math.round(dividend*10);
+  const digits=String(N).padStart(3,"0").split("").map(Number);
+
+  let partial=0;
+  let started=false;
+  let hasZeroAfterStart=false;
+
+  for(const digit of digits){
+    partial=partial*10+digit;
+
+    if(!started){
+      if(partial<divisor)continue;
+      started=true;
+    }
+
+    const qDigit=Math.floor(partial/divisor);
+    if(qDigit===0)hasZeroAfterStart=true;
+    partial%=divisor;
+  }
+
+  return {
+    startsInTens: digits[0]>=divisor,
+    hasZeroAfterStart
+  };
 }
 function genProblem(diff){
   for(let tries=0;tries<10000;tries++){
     const a=genDividend(),b=genDivisor();
     if(!resultHasExactlyOneDecimal(a,b))continue;
-    const noZero=requiresNoZeroInQuotient(a,b);
-    if(diff==="easy"&&!noZero)continue;
-    if(diff==="hard"&&noZero)continue;
+
+    const profile=longDivisionProfile(a,b);
+
+    if(diff==="easy"){
+      // Straightforward long division: begins immediately and no zero
+      // is needed inside the quotient.
+      if(!profile.startsInTens || profile.hasZeroAfterStart)continue;
+    }else if(diff==="medium"){
+      // Requires combining the first two dividend digits, but no zero
+      // is needed inside the quotient.
+      if(profile.startsInTens || profile.hasZeroAfterStart)continue;
+    }else if(diff==="hard"){
+      // Requires a zero somewhere in the quotient after division begins.
+      if(!profile.hasZeroAfterStart)continue;
+    }
+
     return {a,b};
   }
-  return diff==="hard"?{a:60.5,b:5}:{a:84.2,b:2};
+
+  // Safe exact fallbacks, one for each level.
+  if(diff==="hard")return {a:40.8,b:4};   // 10.2
+  if(diff==="medium")return {a:32.4,b:4}; // 8.1
+  return {a:84.2,b:2};                    // 42.1
 }
 function normalizeInputCanonical(raw){
-  raw=(raw||"").trim();
-  if(!raw)return {ok:false,reason:"Enter an answer."};
-  const hasDot=raw.includes("."),hasComma=raw.includes(",");
-  if(hasDot&&hasComma)return {ok:false,reason:"Use either '.' or ',' for decimals, not both."};
-  if(/^\+/.test(raw))return {ok:false,reason:"Do not use a '+' sign."};
-  if(/\s{2,}/.test(raw))return {ok:false,reason:"Check the spacing."};
-  if((raw.match(/\./g)||[]).length>1||(raw.match(/,/g)||[]).length>1)return {ok:false,reason:"Use only one decimal separator."};
-  if(/[.,]$/.test(raw))return {ok:false,reason:"The number cannot end with a decimal separator."};
-  const normalized=raw.replace(",",".");
-  const [intPart,decPart=""]=normalized.split(".");
-  if(!/^\d{1,3}( \d{3})*$/.test(intPart)&&!/^\d+$/.test(intPart))return {ok:false,reason:"Invalid number format."};
-  if(decPart&&!/^\d+$/.test(decPart))return {ok:false,reason:"Invalid decimal digits."};
-  if(decPart&&/0$/.test(decPart))return {ok:false,reason:"Do not add unnecessary trailing zeros."};
-  return {ok:true,canonical:intPart+(decPart?"."+decPart:"")};
+raw=(raw||"").trim();
+if(!raw)return {ok:false,reason:"Enter an answer."};
+const hasDot=raw.includes("."),hasComma=raw.includes(",");
+if(hasDot&&hasComma)return {ok:false,reason:"Use either '.' or ',' for decimals, not both."};
+if(/^\+/.test(raw))return {ok:false,reason:"Do not use a '+' sign."};
+if(/\s{2,}/.test(raw))return {ok:false,reason:"Check the spacing."};
+if((raw.match(/\./g)||[]).length>1||(raw.match(/,/g)||[]).length>1)return {ok:false,reason:"Use only one decimal separator."};
+if(/[.,]$/.test(raw))return {ok:false,reason:"The number cannot end with a decimal separator."};
+const normalized=raw.replace(",",".");
+const [intPart,decPart=""]=normalized.split(".");
+if(!/^\d{1,3}( \d{3})*$/.test(intPart)&&!/^\d+$/.test(intPart))return {ok:false,reason:"Invalid number format."};
+if(decPart&&!/^\d+$/.test(decPart))return {ok:false,reason:"Invalid decimal digits."};
+if(decPart&&/0$/.test(decPart))return {ok:false,reason:"Do not add unnecessary trailing zeros."};
+return {ok:true,canonical:intPart+(decPart?"."+decPart:"")};
 }
 function buildSteps(a,b,ans){
-  return [
-    `Set up the division: ${a} ÷ ${b}.`,
-    `Work from left to right using long division.`,
-    `Bring the decimal point straight up into the quotient.`,
-    `Exact answer: ${ans}`
-  ];
+return [
+`Set up the division: ${a} ÷ ${b}.`,
+`Work from left to right using long division.`,
+`Bring the decimal point straight up into the quotient.`,
+`Exact answer: ${ans}`
+];
 }
-
 let difficulty="easy";
 let state={a:null,b:null,ans:"",evaluated:false,correct:0,incorrect:0};
-
 function newProblem(){
-  const {a,b}=genProblem(difficulty);
-  state.a=a;state.b=b;state.ans=divideExactString(a,b);state.evaluated=false;
-  $("question").textContent=`${a} ÷ ${b} = ?`;
-  $("answerInput").value="";$("answerInput").disabled=false;$("submitBtn").disabled=false;$("nextBtn").disabled=true;
-  $("status").className="status";$("status").textContent="Solve the problem above.";
-  $("steps").style.display="none";$("steps").innerHTML="";
-  $("answerInput").focus();
+const {a,b}=genProblem(difficulty);
+state.a=a;state.b=b;state.ans=divideExactString(a,b);state.evaluated=false;
+$("question").textContent=`${a} ÷ ${b} = ?`;
+$("answerInput").value="";$("answerInput").disabled=false;$("submitBtn").disabled=false;$("nextBtn").disabled=true;
+$("status").className="status";$("status").textContent="Solve the problem above.";
+$("steps").style.display="none";$("steps").innerHTML="";
+$("answerInput").focus();
 }
 function checkAnswer(){
-  if(state.evaluated)return;
-  const valid=normalizeInputCanonical($("answerInput").value);
-  if(!valid.ok){
-    $("status").className="status";$("status").textContent=valid.reason;return;
-  }
-
-  state.evaluated=true;
-  $("answerInput").disabled=true;$("submitBtn").disabled=true;$("nextBtn").disabled=false;
-  $("steps").innerHTML=buildSteps(state.a,state.b,state.ans).join("<br>");
-
-  if(valid.canonical===state.ans){
-    state.correct++;$("correct").textContent=state.correct;
-    $("status").className="status ok";$("status").textContent="Correct!";
-  }else{
-    state.incorrect++;$("incorrect").textContent=state.incorrect;
-    $("status").className="status no";$("status").textContent=`Incorrect. Correct answer: ${state.ans}`;
-    $("steps").style.display="block";
-  }
+if(state.evaluated)return;
+const valid=normalizeInputCanonical($("answerInput").value);
+if(!valid.ok){
+$("status").className="status";$("status").textContent=valid.reason;return;
+}
+state.evaluated=true;
+$("answerInput").disabled=true;$("submitBtn").disabled=true;$("nextBtn").disabled=false;
+$("steps").innerHTML=buildSteps(state.a,state.b,state.ans).join("<br>");
+if(valid.canonical===state.ans){
+state.correct++;$("correct").textContent=state.correct;
+$("status").className="status ok";$("status").textContent="Correct!";
+}else{
+state.incorrect++;$("incorrect").textContent=state.incorrect;
+$("status").className="status no";$("status").textContent=`Incorrect. Correct answer: ${state.ans}`;
+$("steps").style.display="block";
+}
 }
 function clearAnswer(){
-  if(state.evaluated)return;
-  $("answerInput").value="";$("answerInput").focus();
+if(state.evaluated)return;
+$("answerInput").value="";$("answerInput").focus();
 }
-
 document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll(".level").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active");difficulty=b.dataset.diff;newProblem();
+document.querySelectorAll(".level").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");difficulty=b.dataset.diff;newProblem();
 }));
 $("newBtn").addEventListener("click",newProblem);
 $("submitBtn").addEventListener("click",checkAnswer);
 $("nextBtn").addEventListener("click",newProblem);
 $("clearBtn").addEventListener("click",clearAnswer);
 $("answerInput").addEventListener("keydown",e=>{
-  if(e.key==="Enter"){e.preventDefault();state.evaluated?newProblem():checkAnswer()}
-  else if(e.key==="Escape"){e.preventDefault();clearAnswer()}
+if(e.key==="Enter"){e.preventDefault();state.evaluated?newProblem():checkAnswer()}
+else if(e.key==="Escape"){e.preventDefault();clearAnswer()}
 });
-
 function showPractice(){
-  $("practiceTab").classList.add("active");$("worksheetTab").classList.remove("active");
-  $("practiceCard").style.display="block";$("worksheetCard").style.display="none";
+$("practiceTab").classList.add("active");$("worksheetTab").classList.remove("active");
+$("practiceCard").style.display="block";$("worksheetCard").style.display="none";
 }
 function showWorksheet(){
-  $("worksheetTab").classList.add("active");$("practiceTab").classList.remove("active");
-  $("practiceCard").style.display="none";$("worksheetCard").style.display="block";
+$("worksheetTab").classList.add("active");$("practiceTab").classList.remove("active");
+$("practiceCard").style.display="none";$("worksheetCard").style.display="block";
 }
 $("practiceTab").addEventListener("click",showPractice);
 $("worksheetTab").addEventListener("click",showWorksheet);
-
 function wsItem(i){
-  const {a,b}=genProblem(difficulty),ans=divideExactString(a,b);
-  const card=document.createElement("div");card.className="wq";
-  const q=document.createElement("div");q.className="q";q.textContent=`${i}. ${a} ÷ ${b} =`;
-  const aEl=document.createElement("div");aEl.className="a";aEl.textContent=`Answer: ${ans}`;
-  const btn=document.createElement("button");btn.type="button";btn.className="no-print";btn.textContent="Reveal";
-  btn.addEventListener("click",()=>{aEl.classList.toggle("show");btn.textContent=aEl.classList.contains("show")?"Hide":"Reveal"});
-  card.append(q,aEl,btn);return card;
+const {a,b}=genProblem(difficulty),ans=divideExactString(a,b);
+const card=document.createElement("div");card.className="wq";
+const q=document.createElement("div");q.className="q";q.textContent=`${i}. ${a} ÷ ${b} =`;
+const aEl=document.createElement("div");aEl.className="a";aEl.textContent=`Answer: ${ans}`;
+const btn=document.createElement("button");btn.type="button";btn.className="no-print";btn.textContent="Reveal";
+btn.addEventListener("click",()=>{aEl.classList.toggle("show");btn.textContent=aEl.classList.contains("show")?"Hide":"Reveal"});
+card.append(q,aEl,btn);return card;
 }
 function generateWorksheet(){
-  const n=Number($("wsCount").value),list=$("wsList");list.innerHTML="";
-  for(let i=1;i<=n;i++)list.appendChild(wsItem(i));
-  const labels={easy:"Foundation",medium:"Core",hard:"Challenge"};
-  $("wsMeta").textContent=`${labels[difficulty]} • ${n} questions`;
-  $("revealAll").disabled=$("hideAll").disabled=$("printBtn").disabled=false;
+const n=Number($("wsCount").value),list=$("wsList");list.innerHTML="";
+for(let i=1;i<=n;i++)list.appendChild(wsItem(i));
+const labels={easy:"Foundation",medium:"Core",hard:"Challenge"};
+$("wsMeta").textContent=`${labels[difficulty]} • ${n} questions`;
+$("revealAll").disabled=$("hideAll").disabled=$("printBtn").disabled=false;
 }
 $("genWs").addEventListener("click",generateWorksheet);
 $("revealAll").addEventListener("click",()=>document.querySelectorAll(".wq .a").forEach(x=>x.classList.add("show")));
 $("hideAll").addEventListener("click",()=>document.querySelectorAll(".wq .a").forEach(x=>x.classList.remove("show")));
 $("printBtn").addEventListener("click",()=>window.print());
-
-window.__MMM_TEST__={genProblem,resultHasExactlyOneDecimal,requiresNoZeroInQuotient,divideExactString};
+window.__MMM_TEST__={genProblem,resultHasExactlyOneDecimal,longDivisionProfile,divideExactString};
 newProblem();
 })();
 </script>
